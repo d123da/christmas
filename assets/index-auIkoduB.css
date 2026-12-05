@@ -7,3 +7,7 @@
 /* 隐藏左上角 Aurora Noel 品牌标识 */
 .brand{display:none!important}
 
+
+/* mobile: keep drag gestures on canvas, stop pull-to-refresh */
+html,body{overscroll-behavior:none}
+.world,.world canvas,.world img{touch-action:none;-webkit-user-select:none;user-select:none}
