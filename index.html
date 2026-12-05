@@ -8,12 +8,12 @@
     <meta name="description" content="在极光下点亮你的圣诞树，收藏属于你的冬夜回忆。" />
     <title>Merry Christmas</title>
     <script>
-      // 流畅度优化：把渲染帧率锁在 60fps（高刷屏上避免白白渲染 144 帧）
-      // 用法：默认 60fps；?fps=30 更省电；?hq 解除限制恢复满帧
+      // 帧率上限：默认 120fps（高刷屏更顺滑）
+      // 用法：默认 120fps；?fps=60 省电 / 老机器；?hq 解除限制恢复满帧
       (function () {
         var q = new URLSearchParams(location.search);
         if (q.has('hq')) return;
-        var target = Number(q.get('fps') || 60);
+        var target = Number(q.get('fps') || 120);
         if (!target || target <= 0) return;
         var minDelta = 1000 / target;
         var raf = window.requestAnimationFrame.bind(window);
